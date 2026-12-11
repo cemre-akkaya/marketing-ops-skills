@@ -1,0 +1,35 @@
+# Illustrative Social Engagement Radar Configuration (all values are examples)
+cooldown_days: 3            # Never comment on the same account more often than this
+max_daily_queue: 25         # A human acts on ~10; 25 leaves room to skip
+auto_post: false            # Non-negotiable: scripts detect & draft only; humans post
+
+scoring_weights:
+  intent_marker: 3.0
+  pillar_match: 2.0
+  freshness_under_4h: 2.5
+  watchlist_author: 4.0
+
+intent_markers:
+  - "anyone tried"
+  - "looking for a recommendation"
+  - "worth it?"
+  - "what do you use for"
+  - "alternative to"
+
+pillars:
+  craft_and_materials:
+    - "stainless"
+    - "ceramic"
+    - "plastic-free"
+  routine_and_setup:
+    - "morning routine"
+    - "kitchen setup"
+    - "small space"
+
+hard_veto_terms:
+  - "lawsuit"
+  - "recall"
+  - "boycott"
+  - "emergency"
+  - "scam"
+  - "medical advice"

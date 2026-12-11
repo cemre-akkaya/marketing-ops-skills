@@ -1,0 +1,44 @@
+# Illustrative YAML policy rulepack for ad-policy-check.
+# Replace or extend with your brand's legal/regulatory rules; never hardcode them in Python.
+rules:
+  - id: meta-personal-attributes
+    verdict: STOP
+    markets: ["*"]
+    channels: ["ad", "social_caption"]
+    cite: Meta Advertising Standards — Personal Attributes
+    reason: Directly asserts or implies a personal health, financial, or physical attribute of the viewer.
+    rewrite: Frame around the product, routine, or situation instead of addressing the reader's personal traits.
+    patterns:
+      - "\\bare you (overweight|depressed|struggling with debt|bald|anxious)\\b"
+      - "\\bfix your (acne|anxiety|hair loss|debt)\\b"
+
+  - id: regulated-disease-claim
+    verdict: STOP
+    markets: ["*"]
+    channels: ["*"]
+    cite: Regulated Category Guardrail (FTC / ASA / Regional Health)
+    reason: Claims to cure, treat, or prevent a disease or medical condition without clinical authorization.
+    rewrite: Describe product craftsmanship, ingredients, or daily routine fit without medical outcomes.
+    patterns:
+      - "\\b(cures?|treats?|prevents?|heals?)\\s+(anxiety|depression|arthritis|dementia|insomnia|diabetes)\\b"
+      - "\\bbrain fog\\b"
+
+  - id: unsubstantiated-superlative
+    verdict: FIX
+    markets: ["*"]
+    channels: ["*"]
+    cite: Universal Guardrails (never.md)
+    reason: Unsubstantiated superlative or blanket safety/efficacy claim.
+    rewrite: Replace with a verifiable, dated fact or remove the superlative.
+    patterns:
+      - "\\b(clinically proven|100% safe|world'?s best|guaranteed results)\\b"
+
+  - id: fake-urgency
+    verdict: FIX
+    markets: ["*"]
+    channels: ["*"]
+    cite: Universal Guardrails (never.md)
+    reason: Generic pressure phrasing often signals artificial urgency unless tied to a real date or stock count.
+    rewrite: State the real end date or drop the urgency line entirely.
+    patterns:
+      - "\\b(act now before it'?s gone forever|last chance ever|only a few left)\\b"
